@@ -1,104 +1,146 @@
-# AI Chatbot Project
+# E-Commerce Chatbot
 
-Yapay zeka destekli bu chatbot projesi, kullanıcılarla doğal dil üzerinden etkileşim kurabilen modern bir web tabanlı sohbet sistemidir. Proje, kullanıcı dostu bir arayüz ile güçlü backend altyapısını birleştirerek hızlı ve akıllı cevaplar üretmeyi amaçlar.
+**E-ticaret müşteri desteği için web tabanlı sohbet uygulaması**
 
----
+Python ve FastAPI ile geliştirilen bu ekip projesi, kullanıcıların doğal dilde sipariş durumunu sorgulamasını, iade bilgilerine ulaşmasını ve ürün önerileri almasını amaçlayan bir prototiptir.
 
-## Proje Özeti
+Bu depo, [orijinal ekip projesinin](https://github.com/nisaakarttal/chatbot) kişisel portföy amacıyla oluşturulmuş fork'udur.
 
-Bu proje kapsamında:
+## Özellikler
 
-* Kullanıcı mesajlarını işleyen bir chatbot sistemi geliştirildi.
-* OpenAI entegrasyonu ile yapay zeka destekli yanıt mekanizması oluşturuldu.
-* JSON ve TXT veri yapıları kullanılarak test süreçleri gerçekleştirildi.
-* FastAPI tabanlı backend mimarisi kuruldu.
-* Modern ve sade bir frontend arayüzü tasarlandı.
+- Sipariş numarası üzerinden sipariş durumu sorgulama
+- İade durumunu ve tarihini görüntüleme
+- Örnek ürün önerileri sunma
+- Türkçe kullanıcı mesajlarını normalleştirme ve anahtar kelime tabanlı yönlendirme
+- Sohbet akışında sipariş numarası isteme
+- Anlaşılamayan mesajlar için geri dönüş yanıtı
+- JSON tabanlı veri kullanımı ve web arayüzü
 
----
+## Teknolojiler
 
-## Kullanılan Teknolojiler
+| Alan | Teknolojiler |
+| --- | --- |
+| Backend | Python, FastAPI, Uvicorn |
+| Frontend | HTML, CSS, JavaScript |
+| Veri | JSON |
+| Test ve dokümantasyon | JSON test veri seti, TXT test senaryoları, manuel test ve QA kontrol listeleri |
+| Geliştirme araçları | Git, GitHub |
 
-* Python
-* FastAPI
-* OpenAI API
-* HTML
-* CSS
-* JavaScript
-* JSON
+> Projenin ilk açıklamasında OpenAI entegrasyonu yer almaktadır. OpenAI paketi bağımlılıklar arasında bulunsa da mevcut sohbet motoru kural ve anahtar kelime tabanlı çalışmaktadır. Aktif bir OpenAI API entegrasyonu bu sürümde doğrulanmamıştır.
 
----
+## Kişisel katkım — Test ve kalite güvencesi (QA)
 
-## Sistem Özellikleri
+Ekip çalışmasında JSON ve TXT tabanlı test süreçlerinden sorumluydum. Projenin test kapsamı aşağıdaki başlıkları içeriyor:
 
-* Yapay zeka destekli sohbet sistemi
-* Web tabanlı kullanıcı arayüzü
-* API tabanlı backend yapısı
-* JSON/TXT veri işleme desteği
-* Hızlı ve ölçeklenebilir mimari
+- Sipariş, iade ve ürün önerisi akışlarına yönelik normal test senaryoları
+- Boş mesaj, geçersiz sipariş numarası ve alakasız kullanıcı girdileri gibi sınır durumları (edge cases)
+- JSON test verilerinde beklenen kullanıcı niyeti ve yanıt içeriğinin tanımlanması
+- Veri yapılarının doğrulanması, manuel test ve yanıt kalitesinin değerlendirilmesi
+- Test planı, test senaryoları ve QA kontrol listesi ile dokümantasyon
 
----
+### Test dokümanları
 
-## Takım Üyeleri ve Görev Dağılımı
+| Dosya | İçerik |
+| --- | --- |
+| [Test veri seti](test/dataset.json) | Kullanıcı girdileri, beklenen niyetler ve yanıt içerikleri |
+| [Test planı](docs/test_plan.txt) | Test kapsamı, yöntemleri ve hedef başarı kriterleri |
+| [Test senaryoları](docs/test_cases.txt) | Normal ve sınır durum senaryoları |
+| [Veri doğrulama](docs/data_validation.txt) | JSON yapısı ve veri tipi kontrolleri |
+| [Backend testleri](docs/backend_test.txt) | Sipariş sorgusu ve hatalı girdi kontrolleri |
+| [Yanıt değerlendirmesi](docs/ai_evaluation.txt) | Örnek yanıt kalitesi değerlendirmeleri |
+| [QA kontrol listesi](docs/qa_checklist.txt) | Yanıt doğruluğu, anlaşılabilirlik ve hata yönetimi |
 
-| İsim              | Görev                                    |
-| ----------------- | ---------------------------------------- |
-| Hayrunnisa Kartal | Backend geliştirme & OpenAI entegrasyonu |
-| Lamia Yılmaz      | Frontend geliştirme                      |
-| Meltem Avcı       | JSON & TXT test süreçleri                |
+Bu dokümanlar manuel test yaklaşımını ve beklenen davranışları tanımlar; otomatik testlerin çalıştırıldığı veya tüm başarı hedeflerinin karşılandığı iddia edilmemektedir.
 
----
+## Sistem mimarisi
 
-## Proje Yapısı
+```mermaid
+flowchart LR
+    A[Kullanıcı] --> B[Web arayüzü]
+    B --> C[FastAPI /api/chat]
+    C --> D[Sohbet motoru]
+    D --> E[JSON verileri]
+    E --> D
+    D --> C
+    C --> B
+```
 
-```bash
+## Proje yapısı
+
+```text
 chatbot/
-│
-├── frontend/
-├── routes/
-├── main.py
-├── requirements.txt
-└── README.md
+├── docs/              # Test ve proje dokümantasyonu
+├── frontend/          # HTML, CSS, JavaScript ve JSON verileri
+├── models/            # Model dosyaları
+├── routes/            # API yönlendirmeleri
+├── services/          # Sohbet motoru
+├── test/              # JSON test veri seti
+├── utils/             # Yardımcı bileşenler
+├── main.py            # FastAPI giriş noktası
+└── requirements.txt   # Python bağımlılıkları
 ```
 
----
+## Kurulum ve çalıştırma
 
-## Kurulum
-
-### Depoyu Klonlayın
+Python 3 ve Git kurulu olmalıdır.
 
 ```bash
-git clone <repo-link>
+git clone https://github.com/meltemavci7/chatbot.git
 cd chatbot
+python -m venv .venv
 ```
 
-### Gerekli Paketleri Kurun
+Sanal ortamı etkinleştirin:
+
+```powershell
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+```
 
 ```bash
-pip install -r requirements.txt
+# macOS / Linux
+source .venv/bin/activate
 ```
 
-### Uygulamayı Başlatın
+Bağımlılıkları kurun ve sunucuyu başlatın:
 
 ```bash
-uvicorn main:app --reload
+python -m pip install -r requirements.txt
+python -m uvicorn main:app --reload
 ```
 
-## Gelecek Geliştirmeler
+- Web arayüzü: http://127.0.0.1:8000
+- API dokümantasyonu (Swagger UI): http://127.0.0.1:8000/docs
 
-* Kullanıcı giriş sistemi
-* Sohbet geçmişi kaydı
-* Çoklu dil desteği
-* Sesli chatbot desteği
-* Gelişmiş AI kişiselleştirme sistemi
+### Örnek kullanım
+
+Sohbet ekranına **"Siparişim nerede?"**, **"İade durumumu öğrenmek istiyorum"** veya **"Ürün öner"** yazabilirsiniz. Sipariş ve iade sorgularında uygulama sipariş numarası ister.
+
+## Ekip ve görev dağılımı
+
+| Ekip üyesi | Görev |
+| --- | --- |
+| Hayrunnisa Kartal | Backend geliştirme ve OpenAI entegrasyonu (ekip görev dağılımı) |
+| Lamia Yılmaz | Frontend geliştirme |
+| Meltem Avcı | JSON ve TXT test süreçleri |
+
+## Gelecek geliştirmeler
+
+- Otomatik API testleri ve test raporlama
+- Kullanıcı bazlı sohbet durumu ve oturum yönetimi
+- Kullanıcı giriş sistemi ve sohbet geçmişi
+- OpenAI API entegrasyonunun tamamlanması ve doğrulanması
+- Çoklu dil ve sesli sohbet desteği
+- Üretim ortamı için güvenlik ve hata yönetiminin iyileştirilmesi
+
+## English summary
+
+A web-based e-commerce support chatbot prototype built collaboratively with Python, FastAPI, JavaScript and JSON. The current implementation supports rule-based order tracking, return inquiries and example product recommendations.
+
+**My role:** JSON/TXT testing and QA documentation, including test datasets, normal and edge-case scenarios, expected responses and data validation.
+
+**Original repository:** [nisaakarttal/chatbot](https://github.com/nisaakarttal/chatbot)
 
 ---
 
-## Katkı Sağlama
-
-Projeyi geliştirmek için fork oluşturabilir ve pull request gönderebilirsiniz.
-
----
-
-## Lisans
-
-Bu proje eğitim ve geliştirme amaçlı hazırlanmıştır.
+Eğitim ve geliştirme amacıyla hazırlanmış bir ekip projesidir. Bu portföy kopyası, orijinal ekip çalışmasını ve katkı sahiplerini korur.
